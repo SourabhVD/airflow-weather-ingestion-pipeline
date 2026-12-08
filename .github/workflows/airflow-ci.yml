@@ -1,0 +1,35 @@
+name: Airflow CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: DAG integrity and unit tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Build the project's Astro Runtime image
+        run: docker build --tag weather-ci:local .
+
+      - name: Run the test suite offline
+        run: |
+          docker run --rm --network none \
+            --workdir /usr/local/airflow \
+            --env AIRFLOW_HOME=/usr/local/airflow \
+            --env AIRFLOW__CORE__LOAD_EXAMPLES=False \
+            --env AIRFLOW__CORE__DAGS_FOLDER=/usr/local/airflow/dags \
+            --volume "$GITHUB_WORKSPACE/tests:/usr/local/airflow/tests:ro" \
+            --entrypoint python weather-ci:local \
+            -m pytest -p no:cacheprovider -q tests
