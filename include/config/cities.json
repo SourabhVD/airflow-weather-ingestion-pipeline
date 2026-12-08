@@ -1,0 +1,32 @@
+[
+    {
+        "city": "Seattle",
+        "latitude": 47.6062,
+        "longitude": -122.3321,
+        "timezone": "America/Los_Angeles"
+    },
+    {
+        "city": "Dallas",
+        "latitude": 32.7767,
+        "longitude": -96.7970,
+        "timezone": "America/Chicago"
+    },
+    {
+        "city": "Chicago",
+        "latitude": 41.8781,
+        "longitude": -87.6298,
+        "timezone": "America/Chicago"
+    },
+    {
+        "city": "New York",
+        "latitude": 40.7128,
+        "longitude": -74.0060,
+        "timezone": "America/New_York"
+    },
+    {
+        "city": "San Francisco",
+        "latitude": 37.7749,
+        "longitude": -122.4194,
+        "timezone": "America/Los_Angeles"
+    }
+]
